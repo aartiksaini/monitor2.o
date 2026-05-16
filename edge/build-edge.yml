@@ -1,0 +1,18 @@
+---
+- name: Build custom Droptocloud Edge image
+  hosts: localhost
+  connection: local
+  gather_facts: true
+
+  tasks:
+    - name: Build custom Docker image
+      community.docker.docker_image:
+        name: edge
+        tag: v1.0.0
+        source: build
+        build:
+          path: "{{ playbook_dir }}"
+
+    - name: Show success message
+      debug:
+        msg: "Built image: edge:v1.0.0"

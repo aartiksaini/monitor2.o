@@ -1,0 +1,19 @@
+{
+  "files": {
+    "main.css": "/static/css/main.7613f1ce.css",
+    "main.js": "/static/js/main.d60b72be.js",
+    "static/media/Inter-roman.var.woff2?v=3.18": "/static/media/Inter-roman.var.b65534c5223684261945.woff2",
+    "static/media/Inter-SemiBold.woff?v=3.18": "/static/media/Inter-SemiBold.25b1ffc9587070462342.woff",
+    "static/media/Inter-Medium.woff?v=3.18": "/static/media/Inter-Medium.f5549f68ca7db479bc7d.woff",
+    "static/media/Inter-Regular.woff?v=3.18": "/static/media/Inter-Regular.8398b3762d7b06fc3b8c.woff",
+    "static/media/Inter-SemiBold.woff2?v=3.18": "/static/media/Inter-SemiBold.625474d6ebbfe4e3b0ae.woff2",
+    "static/media/Inter-Medium.woff2?v=3.18": "/static/media/Inter-Medium.ba68c34a21c5751a2838.woff2",
+    "static/media/Inter-Regular.woff2?v=3.18": "/static/media/Inter-Regular.6cc68d6b835a3dd06e7e.woff2",
+    "static/media/header-minimal-logo-36x36.svg": "/static/media/header-minimal-logo-36x36.58362f40b9d990312f7308eacf3c8be2.svg",
+    "index.html": "/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.7613f1ce.css",
+    "static/js/main.d60b72be.js"
+  ]
+}
