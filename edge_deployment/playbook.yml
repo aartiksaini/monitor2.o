@@ -1,0 +1,58 @@
+---
+- hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    agent_count: 2
+    agents: "{{ range(1, agent_count + 1) | list }}"
+
+    # Needed only if image is private
+    ghcr_username: "aartiksaini"
+    ghcr_token: "{{ lookup('env','GHCR_TOKEN') }}"
+
+  tasks:
+
+    - name: Create agent directories
+      file:
+        path: "./agent{{ item.0 }}/{{ item.1 }}"
+        state: directory
+        mode: '0755'
+      loop: "{{ agents | product(['config','recordings']) | list }}"
+
+    - name: Generate config.json
+      template:
+        src: templates/config.json.j2
+        dest: "./agent{{ item }}/config/config.json"
+      vars:
+        agent_num: "{{ item }}"
+      loop: "{{ agents }}"
+
+    - name: Generate docker compose
+      template:
+        src: templates/docker-compose.yml.j2
+        dest: ./docker-compose.yml
+
+    # Uncomment only if image is private
+    #
+    - name: Login to GHCR
+      docker_login:
+        registry_url: ghcr.io
+        username: "{{ ghcr_username }}"
+        password: "{{ ghcr_token }}"
+
+    - name: Remove previous kerberos containers
+      shell: |
+        docker ps -aq --filter "name=kerberos-agent" | xargs -r docker rm -f
+        docker ps -aq --filter "name=kerberos-edge-agent" | xargs -r docker rm -f
+      ignore_errors: true
+
+    - name: Remove previous compose stack
+      shell: docker compose down --remove-orphans
+      ignore_errors: true
+
+    - name: Pull image
+      shell: docker compose pull
+
+    - name: Start containers
+      shell: docker compose up -d

@@ -1,0 +1,42 @@
+services:
+
+  kerberos-agent1:
+
+    image: ghcr.io/aartiksaini/edge:v1.0.0
+
+    container_name: kerberos-edge-agent1
+
+    user: "0:0"
+
+    restart: unless-stopped
+
+    ports:
+      - "3036:80"
+
+    environment:
+      - AGENT_NAME=agent1
+
+    volumes:
+      - ./agent1/config:/home/agent/data/config
+      - ./agent1/recordings:/home/agent/data/recordings
+
+  kerberos-agent2:
+
+    image: ghcr.io/aartiksaini/edge:v1.0.0
+
+    container_name: kerberos-edge-agent2
+
+    user: "0:0"
+
+    restart: unless-stopped
+
+    ports:
+      - "3037:80"
+
+    environment:
+      - AGENT_NAME=agent2
+
+    volumes:
+      - ./agent2/config:/home/agent/data/config
+      - ./agent2/recordings:/home/agent/data/recordings
+

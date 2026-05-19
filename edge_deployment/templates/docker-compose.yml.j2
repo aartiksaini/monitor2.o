@@ -1,0 +1,24 @@
+services:
+
+{% for agent in agents %}
+  kerberos-agent{{ agent }}:
+
+    image: ghcr.io/aartiksaini/edge:v1.0.0
+
+    container_name: edge-agent{{ agent }}
+
+    user: "0:0"
+
+    restart: unless-stopped
+
+    ports:
+      - "{{ 3000 + agent }}:80"
+
+    environment:
+      - AGENT_NAME=agent{{ agent }}
+
+    volumes:
+      - ./agent{{ agent }}/config:/home/agent/data/config
+      - ./agent{{ agent }}/recordings:/home/agent/data/recordings
+
+{% endfor %}

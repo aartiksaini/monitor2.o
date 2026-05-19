@@ -1,0 +1,171 @@
+{
+    "type": "agent",
+    "key": "agent_key2",
+    "name": "cam2",
+    "friendly_name": "cam2",
+    "time": "true",
+    "offline": "false",
+    "auto_clean": "true",
+    "remove_after_upload": "true",
+    "max_directory_size": 100,
+    "timezone": "Africa/Ceuta",
+
+    "capture": {
+        "name": "agent2",
+
+        "ipcamera": {
+            "rtsp": "rtsp://admin:New%402026@192.168.1.208:554/Streaming/Channels/101",
+            "width": 1920,
+            "height": 1080,
+            "fps": "",
+            "sub_rtsp": "rtsp://admin:New%402026@192.168.1.208:554/Streaming/Channels/102",
+            "sub_width": 960,
+            "sub_height": 576,
+            "sub_fps": "",
+            "onvif_xaddr": "http://192.168.1.208:80/onvif/device_service",
+            "onvif_username": "onvifuser",
+            "onvif_password": "Dynamics4554@"
+        },
+
+        "usbcamera": {
+            "device": ""
+        },
+
+        "raspicamera": {
+            "device": ""
+        },
+
+        "recording": "true",
+        "snapshots": "true",
+        "motion": "false",
+        "liveview": "true",
+        "continuous": "true",
+        "postrecording": 10,
+        "prerecording": 10,
+        "maxlengthrecording": 50,
+        "transcodingwebrtc": "",
+        "transcodingresolution": 0,
+        "forwardwebrtc": "",
+        "fragmented": "false",
+        "fragmentedduration": 8,
+        "pixelChangeThreshold": 150
+    },
+
+    "timetable": [
+        {
+            "start1": 0,
+            "end1": 43199,
+            "start2": 43200,
+            "end2": 86400
+        },
+        {
+            "start1": 0,
+            "end1": 43199,
+            "start2": 43200,
+            "end2": 86400
+        },
+        {
+            "start1": 0,
+            "end1": 43199,
+            "start2": 43200,
+            "end2": 86400
+        },
+        {
+            "start1": 0,
+            "end1": 43199,
+            "start2": 43200,
+            "end2": 86400
+        },
+        {
+            "start1": 0,
+            "end1": 43199,
+            "start2": 43200,
+            "end2": 86400
+        },
+        {
+            "start1": 0,
+            "end1": 43199,
+            "start2": 43200,
+            "end2": 86400
+        },
+        {
+            "start1": 0,
+            "end1": 43199,
+            "start2": 43200,
+            "end2": 86400
+        }
+    ],
+
+    "region": {
+        "name": "",
+        "rectangle": {
+            "x1": 0,
+            "y1": 0,
+            "x2": 800,
+            "y2": 640
+        },
+        "polygon": [
+            {
+                "id": "1776930383663",
+                "coordinates": [
+                    {"x":0,"y":367.5},
+                    {"x":697.86,"y":367.5},
+                    {"x":697.86,"y":1080},
+                    {"x":0,"y":1080}
+                ]
+            }
+        ]
+    },
+
+    "cloud": "kstorage",
+
+    "s3": {
+        "proxyuri": "http://proxy.kerberos.io",
+        "bucket": "kerberosaccept",
+        "region": "eu-west-1"
+    },
+
+    "kstorage": {
+        "uri": "https://control.droptocloud.com/api",
+        "access_key": "@79%ryK6Ci9VrTvU",
+        "secret_access_key": "7rCMPkeClkrNjkGpqOwvFGlhPn",
+        "provider": "backblaze_accsaini8394",
+        "directory": "cam2",
+        "max_retries": 5,
+        "timeout": 60
+    },
+
+    "kstorage_secondary": {},
+    "dropbox": {},
+
+    "mqtturi": "tcp://mqtt.kerberos.io:1883",
+    "mqtt_username": "",
+    "mqtt_password": "",
+
+    "stunuri": "stun:turn.kerberos.io:8443",
+    "turn_force": "false",
+    "turnuri": "turn:turn.kerberos.io:8443",
+    "turn_username": "username1",
+    "turn_password": "password1",
+
+    "heartbeaturi": "",
+
+    "hub_encryption": "true",
+    "hub_uri": "https://api.cloud.kerberos.io",
+    "hub_key": "",
+    "hub_private_key": "",
+    "hub_site": "",
+
+    "condition_uri": "",
+
+    "encryption": {
+        "enabled": "",
+        "recordings": "",
+        "fingerprint": "root",
+        "private_key": "",
+        "symmetric_key": ""
+    },
+
+    "realtimeprocessing": "false",
+    "realtimeprocessing_topic": ""
+}
