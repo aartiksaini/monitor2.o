@@ -1,18 +1,55 @@
 ---
-- name: Build custom Droptocloud Edge image
+- name: Build custom Droptocloud Edge image (multi-arch)
   hosts: localhost
   connection: local
   gather_facts: true
 
+  vars:
+    image_name: "edge"
+    image_tag: "v1.0.1"
+    platforms: "linux/amd64,linux/arm64"
+    builder_name: "multiarch-builder"
+    output_tar: "{{ playbook_dir }}/edge-multiarch.tar"
+
   tasks:
-    - name: Build custom Docker image
-      community.docker.docker_image:
-        name: edge
-        tag: v1.0.0
-        source: build
-        build:
-          path: "{{ playbook_dir }}"
+    - name: Check if buildx builder exists
+      ansible.builtin.command:
+        cmd: docker buildx inspect {{ builder_name }}
+      register: builder_check
+      failed_when: false
+      changed_when: false
+
+    - name: Create buildx builder
+      ansible.builtin.command:
+        cmd: >
+          docker buildx create
+          --name {{ builder_name }}
+          --driver docker-container
+          --platform {{ platforms }}
+          --use
+      when: builder_check.rc != 0
+
+    - name: Use existing builder
+      ansible.builtin.command:
+        cmd: docker buildx use {{ builder_name }}
+      when: builder_check.rc == 0
+
+    - name: Bootstrap builder
+      ansible.builtin.command:
+        cmd: docker buildx inspect {{ builder_name }} --bootstrap
+
+    - name: Build multi-arch image and save as tar
+      ansible.builtin.command:
+        cmd: >
+          docker buildx build
+          --platform {{ platforms }}
+          --tag {{ image_name }}:{{ image_tag }}
+          --tag {{ image_name }}:latest
+          --provenance=false
+          --sbom=false
+          --output type=oci,dest={{ output_tar }}
+          {{ playbook_dir }}
 
     - name: Show success message
-      debug:
-        msg: "Built image: edge:v1.0.0"
+      ansible.builtin.debug:
+        msg: "Built multi-arch image saved to {{ output_tar }}"
