@@ -3,7 +3,7 @@ services:
 {% for agent in agents %}
   kerberos-agent{{ agent }}:
 
-    image: ghcr.io/aartiksaini/edge:v1.0.0
+    image: ghcr.io/aartiksaini/edge:v1.0.1
 
     container_name: edge-agent{{ agent }}
 
